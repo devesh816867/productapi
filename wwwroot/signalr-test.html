@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>SignalR Test</title>
+</head>
+<body>
+    <h2>SignalR Test</h2>
+    <div id="message"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@latest/dist/browser/signalr.min.js"></script>
+
+    <script>
+        const connection = new signalR.HubConnectionBuilder().withUrl("https://localhost:7118/notificationHub").build();
+        connection.on("ProductCreated",message=>{
+            document.getElementById("message").innerText = message;
+        });
+        connection.on("productUpdated",message=>{
+            document.getElementById("message").innerText = message;
+        });
+        connection.on("productDeleted",message=>{
+            document.getElementById("message").innerText = message;
+        });
+        connection.start()
+            .then(() => console.log("connected to signalr"))
+            .catch(error=>console.log(error));
+    </script>
+</body>
+</html>
